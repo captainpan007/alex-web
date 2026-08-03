@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Frontier Infrastructure Notes — Alex Pan</title>
-  <meta name="description" content="Independent, source-led research on the hidden infrastructure behind AI: power, networking, cooling and deployment bottlenecks." />
+  <meta name="description" content="Independent, source-led research across the AI infrastructure stack: energy, grid, power delivery, cooling, networking, packaging, cloud capacity and utilisation." />
   <link rel="canonical" href="https://alexpan.dev/research/" />
   <meta property="og:title" content="Frontier Infrastructure Notes — Alex Pan" />
-  <meta property="og:description" content="看见 GPU 之外的 AI 基础设施：电力、互连、冷却和真实商业化进度。" />
+  <meta property="og:description" content="穿透GPU之外的AI基础设施产业链：能源、电网、供电、冷却、互连、封装与算力利用率。" />
   <meta property="og:url" content="https://alexpan.dev/research/" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://alexpan.dev/assets/ai-infrastructure-800v.png" />
+  <meta property="og:image" content="https://alexpan.dev/assets/ai-infrastructure-grid.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap" rel="stylesheet" />
@@ -21,12 +21,8 @@
     <div class="shell nav-inner">
       <a class="brand" href="/">Alex Pan</a>
       <div class="nav-actions">
-        <a class="nav-link home-label" href="/research/methodology/">
-          <span class="lang-zh">研究方法</span><span class="lang-en">Methodology</span>
-        </a>
-        <a class="nav-link" href="/">
-          <span class="lang-zh">返回主页</span><span class="lang-en">Home</span>
-        </a>
+        <a class="nav-link home-label" href="/research/methodology/"><span class="lang-zh">研究方法</span><span class="lang-en">Methodology</span></a>
+        <a class="nav-link" href="/"><span class="lang-zh">返回主页</span><span class="lang-en">Home</span></a>
         <button class="lang-toggle" data-language-toggle type="button" aria-label="Switch language">EN</button>
       </div>
     </div>
@@ -36,154 +32,89 @@
     <div class="shell">
       <div class="lang-zh">
         <p class="eyebrow">Frontier Infrastructure Notes · 独立研究</p>
-        <h1>看见 GPU 之外的<br />AI 基础设施</h1>
-        <p class="hero-deck">写给需要快速进入陌生科技赛道的投资人。这里不追逐每条新闻，而是追踪决定商业化速度的物理瓶颈、供应链变化和可验证里程碑。</p>
+        <h1>穿透整个<br />AI 基础设施产业链</h1>
+        <p class="hero-deck">写给需要快速进入陌生科技赛道的投资人。从能源和电网一路追踪到芯片与工作负载，寻找决定商业化速度的物理瓶颈、价值迁移和可验证里程碑。</p>
         <p class="hero-note">事实与推断分开 · 原始来源优先 · 明确反证条件</p>
       </div>
       <div class="lang-en">
         <p class="eyebrow">Frontier Infrastructure Notes · Independent Research</p>
-        <h1>Looking beyond GPUs<br />into AI infrastructure</h1>
-        <p class="hero-deck">Research for investors entering unfamiliar technology markets. The focus is not the daily news cycle, but physical bottlenecks, supply-chain shifts and milestones that can be verified.</p>
+        <h1>Through the full<br />AI infrastructure stack</h1>
+        <p class="hero-deck">Research for investors entering unfamiliar technology markets. The series follows the chain from energy and grids to chips and workloads, looking for physical bottlenecks, value migration and verifiable milestones.</p>
         <p class="hero-note">Facts separated from inference · Primary sources first · Falsifiers stated</p>
       </div>
     </div>
   </header>
 
   <section class="shell metric-strip" aria-label="Key AI infrastructure signals">
-    <div class="metric">
-      <div class="metric-value">945 TWh</div>
-      <div class="metric-label lang-zh">IEA预计2030年全球数据中心用电量</div>
-      <div class="metric-label lang-en">IEA estimate for global data-centre electricity use in 2030</div>
-      <div class="metric-source">IEA · Energy and AI</div>
-    </div>
-    <div class="metric">
-      <div class="metric-value">1 MW</div>
-      <div class="metric-label lang-zh">下一代AI机架的目标功率级别</div>
-      <div class="metric-label lang-en">Target power class for next-generation AI racks</div>
-      <div class="metric-source">NVIDIA · 800 VDC roadmap</div>
-    </div>
-    <div class="metric">
-      <div class="metric-value">20%</div>
-      <div class="metric-label lang-zh">可能因电网约束而延迟的规划项目</div>
-      <div class="metric-label lang-en">Planned projects potentially exposed to grid delays</div>
-      <div class="metric-source">IEA · Base-case risk estimate</div>
-    </div>
+    <div class="metric"><div class="metric-value">945 TWh</div><div class="metric-label lang-zh">IEA预计2030年全球数据中心用电量</div><div class="metric-label lang-en">IEA estimate for global data-centre electricity use in 2030</div><div class="metric-source">IEA · Energy and AI</div></div>
+    <div class="metric"><div class="metric-value">2,500 GW</div><div class="metric-label lang-zh">全球等待并网的发电、储能与大负荷项目</div><div class="metric-label lang-en">Generation, storage and large-load projects waiting in grid queues</div><div class="metric-source">IEA · Electricity 2026</div></div>
+    <div class="metric"><div class="metric-value">1 MW</div><div class="metric-label lang-zh">下一代AI机架的目标功率级别</div><div class="metric-label lang-en">Target power class for next-generation AI racks</div><div class="metric-source">NVIDIA · 800 VDC roadmap</div></div>
   </section>
 
   <main>
     <section class="section">
       <div class="shell">
         <div class="section-heading">
-          <div>
-            <p class="section-kicker">Research 001</p>
-            <h2 class="lang-zh">首篇研究</h2>
-            <h2 class="lang-en">First research note</h2>
-          </div>
-          <a class="text-link" href="/research/methodology/">
-            <span class="lang-zh">查看研究标准 →</span><span class="lang-en">Read the research standard →</span>
-          </a>
+          <div><p class="section-kicker">Latest · Research 002</p><h2 class="lang-zh">最新研究</h2><h2 class="lang-en">Latest research note</h2></div>
+          <a class="text-link" href="/research/methodology/"><span class="lang-zh">查看研究标准 →</span><span class="lang-en">Read the research standard →</span></a>
         </div>
-
         <div class="feature-report">
-          <div class="feature-code">
-            <strong>800V</strong>
-            <span>GRID → RACK → CHIP</span>
-          </div>
+          <div class="feature-code"><strong>BYONG</strong><span>GENERATION → GRID → COMPUTE</span></div>
           <div class="feature-body">
-            <div class="feature-meta">AI Infrastructure · Power Delivery · 03 Aug 2026</div>
-            <h3 class="lang-zh">从54V到800V：兆瓦级AI机架正在重写数据中心供电链</h3>
-            <h3 class="lang-en">From 54V to 800V: megawatt AI racks are rewriting data-centre power delivery</h3>
-            <p class="lang-zh">GPU仍在舞台中央，但决定下一轮部署速度的可能是更朴素的东西：铜、变压器、功率转换、保护器件和高压直流标准。</p>
-            <p class="lang-en">GPUs remain centre stage, but the next deployment cycle may be constrained by more physical inputs: copper, transformers, power conversion, protection devices and high-voltage DC standards.</p>
-            <a class="feature-cta" href="/research/800v-ai-power/">
-              <span class="lang-zh">阅读完整研究 →</span><span class="lang-en">Read the full note →</span>
-            </a>
+            <div class="feature-meta">AI Infrastructure · Energy &amp; Grid · 03 Aug 2026</div>
+            <h3 class="lang-zh">带着电源来：AI数据中心正在从用电客户变成能源项目</h3>
+            <h3 class="lang-en">Bring your own power: AI data centres are becoming energy projects</h3>
+            <p class="lang-zh">真正稀缺的不是年度电量，而是在指定地点、指定时间取得可靠电力。并网规则、变压器、现场发电和成本分摊正在决定算力部署顺序。</p>
+            <p class="lang-en">The scarce input is reliable power at a specific place and time. Grid rules, transformers, onsite generation and cost allocation are deciding the order of AI deployment.</p>
+            <a class="feature-cta" href="/research/ai-grid-access/"><span class="lang-zh">阅读完整研究 →</span><span class="lang-en">Read the full note →</span></a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="section-kicker">Coverage map</p><h2 class="lang-zh">八层产业链，不把GPU当成全部</h2><h2 class="lang-en">Eight layers beyond the GPU</h2></div>
+        </div>
+        <div class="chain-map">
+          <a class="chain-layer is-live" href="/research/ai-grid-access/"><span class="chain-index">01</span><strong class="lang-zh">能源与电网</strong><strong class="lang-en">Energy &amp; Grid</strong><small>Research 002 · Live</small></a>
+          <a class="chain-layer is-live" href="/research/800v-ai-power/"><span class="chain-index">02</span><strong class="lang-zh">园区与机房供电</strong><strong class="lang-en">Facility Power</strong><small>Research 001 · Live</small></a>
+          <div class="chain-layer is-next"><span class="chain-index">03</span><strong class="lang-zh">液冷与热管理</strong><strong class="lang-en">Cooling &amp; Thermal</strong><small>Next investigation</small></div>
+          <div class="chain-layer"><span class="chain-index">04</span><strong class="lang-zh">网络与互连</strong><strong class="lang-en">Networking &amp; Interconnect</strong><small>Research queue</small></div>
+          <div class="chain-layer"><span class="chain-index">05</span><strong class="lang-zh">内存与先进封装</strong><strong class="lang-en">Memory &amp; Packaging</strong><small>Research queue</small></div>
+          <div class="chain-layer"><span class="chain-index">06</span><strong class="lang-zh">服务器与机架集成</strong><strong class="lang-en">Rack &amp; Server</strong><small>Research queue</small></div>
+          <div class="chain-layer"><span class="chain-index">07</span><strong class="lang-zh">云与算力容量</strong><strong class="lang-en">Cloud Capacity</strong><small>Research queue</small></div>
+          <div class="chain-layer"><span class="chain-index">08</span><strong class="lang-zh">调度与利用率</strong><strong class="lang-en">Scheduling &amp; Utilisation</strong><small>Research queue</small></div>
+        </div>
+        <p class="chain-note lang-zh">每一层都按同一套问题展开：物理约束是什么，价值向谁迁移，什么证据能证明收入，以及什么会让判断失效。</p>
+        <p class="chain-note lang-en">Each layer asks the same questions: what is physically constrained, where value migrates, what proves revenue, and what would falsify the thesis.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-heading"><div><p class="section-kicker">Archive</p><h2 class="lang-zh">已发布研究</h2><h2 class="lang-en">Published research</h2></div></div>
+        <div class="report-list">
+          <a class="report-row" href="/research/ai-grid-access/"><span class="report-no">002</span><span class="report-title"><strong class="lang-zh">带着电源来：AI数据中心正在从用电客户变成能源项目</strong><strong class="lang-en">Bring your own power: AI data centres are becoming energy projects</strong><small>Energy &amp; Grid · 03 Aug 2026 · 13 min</small></span><span class="report-arrow">→</span></a>
+          <a class="report-row" href="/research/800v-ai-power/"><span class="report-no">001</span><span class="report-title"><strong class="lang-zh">从54V到800V：兆瓦级AI机架正在重写数据中心供电链</strong><strong class="lang-en">From 54V to 800V: megawatt AI racks are rewriting power delivery</strong><small>Power Delivery · 03 Aug 2026 · 12 min</small></span><span class="report-arrow">→</span></a>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="shell">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Signals</p>
-            <h2 class="lang-zh">三个值得跟踪的早期信号</h2>
-            <h2 class="lang-en">Three early signals worth tracking</h2>
-          </div>
-        </div>
-
-        <div class="signal-grid">
-          <article class="signal-card">
-            <span class="number">01 / GRID</span>
-            <h3 class="lang-zh">电网接入正在成为部署变量</h3>
-            <h3 class="lang-en">Grid access is becoming a deployment variable</h3>
-            <p class="lang-zh">IEA认为约20%的规划数据中心项目可能面临延迟。全国总电量不是唯一问题，项目所在地的变压器、输电和接入排队更关键。</p>
-            <p class="lang-en">The IEA estimates that roughly 20% of planned data-centre projects could face delays. Local transformers, transmission and interconnection queues matter more than national energy totals.</p>
-            <a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener">Primary source · IEA ↗</a>
-          </article>
-
-          <article class="signal-card">
-            <span class="number">02 / RACK</span>
-            <h3 class="lang-zh">800V并非简单提效，而是腾出计算空间</h3>
-            <h3 class="lang-en">800V is about compute space, not only efficiency</h3>
-            <p class="lang-zh">在兆瓦级机架中，传统54V方案需要大量电源架和铜排。提高电压的核心价值，是减少电流、铜和转换设备占用。</p>
-            <p class="lang-en">At megawatt rack scale, legacy 54V systems require extensive power shelves and copper busbars. Higher voltage reduces current, copper and conversion hardware.</p>
-            <a href="https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/" target="_blank" rel="noopener">Primary source · NVIDIA ↗</a>
-          </article>
-
-          <article class="signal-card">
-            <span class="number">03 / EMERGING</span>
-            <h3 class="lang-zh">固态变压器开始进入AI叙事</h3>
-            <h3 class="lang-en">Solid-state transformers enter the AI stack</h3>
-            <p class="lang-zh">Heron Power正在提出34.5kV交流直接转800V直流的模块化方案。它仍是早期公司，但值得观察真实客户试点，而不是只看技术指标。</p>
-            <p class="lang-en">Heron Power is proposing modular 34.5kV AC-to-800V DC conversion. It remains early; real customer pilots matter more than headline specifications.</p>
-            <a href="https://heronpower.com/product/data-centers" target="_blank" rel="noopener">Company source · Heron Power ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="shell">
-        <div class="section-heading">
-          <div>
-            <p class="section-kicker">Method</p>
-            <h2 class="lang-zh">如何形成判断</h2>
-            <h2 class="lang-en">How the judgment is formed</h2>
-          </div>
-        </div>
+        <div class="section-heading"><div><p class="section-kicker">Method</p><h2 class="lang-zh">如何形成判断</h2><h2 class="lang-en">How the judgment is formed</h2></div></div>
         <div class="method-grid">
-          <div class="method-step">
-            <strong>01</strong>
-            <h3 class="lang-zh">从物理约束开始</h3><h3 class="lang-en">Start with physical constraints</h3>
-            <p class="lang-zh">功率、热量、带宽、材料和交付周期，比市场口号更难被绕开。</p>
-            <p class="lang-en">Power, heat, bandwidth, materials and lead times are harder to hand-wave than market narratives.</p>
-          </div>
-          <div class="method-step">
-            <strong>02</strong>
-            <h3 class="lang-zh">寻找可验证的价值迁移</h3><h3 class="lang-en">Find verifiable value migration</h3>
-            <p class="lang-zh">判断新架构改变了谁的订单、成本、议价能力和进入壁垒。</p>
-            <p class="lang-en">Track whose orders, costs, pricing power and barriers change under the new architecture.</p>
-          </div>
-          <div class="method-step">
-            <strong>03</strong>
-            <h3 class="lang-zh">提前写下反证</h3><h3 class="lang-en">Write the falsifier first</h3>
-            <p class="lang-zh">如果没有量产、客户部署或收入转化，技术合作不等于投资结果。</p>
-            <p class="lang-en">Without production, customer deployment or revenue conversion, a technical partnership is not an investment outcome.</p>
-          </div>
+          <div class="method-step"><strong>01</strong><h3 class="lang-zh">从物理约束开始</h3><h3 class="lang-en">Start with physical constraints</h3><p class="lang-zh">功率、热量、带宽、材料和交付周期，比市场口号更难被绕开。</p><p class="lang-en">Power, heat, bandwidth, materials and lead times are harder to hand-wave than market narratives.</p></div>
+          <div class="method-step"><strong>02</strong><h3 class="lang-zh">寻找可验证的价值迁移</h3><h3 class="lang-en">Find verifiable value migration</h3><p class="lang-zh">判断新架构改变了谁的订单、成本、议价能力和进入壁垒。</p><p class="lang-en">Track whose orders, costs, pricing power and barriers change under the new architecture.</p></div>
+          <div class="method-step"><strong>03</strong><h3 class="lang-zh">提前写下反证</h3><h3 class="lang-en">Write the falsifier first</h3><p class="lang-zh">如果没有量产、客户部署或收入转化，技术合作不等于投资结果。</p><p class="lang-en">Without production, customer deployment or revenue conversion, a technical partnership is not an investment outcome.</p></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div>© <span data-current-year></span> Alex Pan · Frontier Infrastructure Notes</div>
-      <span class="lang-zh">独立研究，不构成投资建议。</span>
-      <span class="lang-en">Independent research. Not investment advice.</span>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="shell footer-inner"><div>© <span data-current-year></span> Alex Pan · Frontier Infrastructure Notes</div><span class="lang-zh">独立研究，不构成投资建议。</span><span class="lang-en">Independent research. Not investment advice.</span></div></footer>
   <script src="/research/script.js"></script>
 </body>
 </html>

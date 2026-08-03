@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">AI data centres are becoming energy projects</title>
+  <desc id="desc">An editorial diagram showing AI data-centre power moving from generation through the grid and substation to compute, with onsite generation as a faster alternative path.</desc>
+  <rect width="1200" height="630" fill="#0c0b09"/>
+  <rect x="48" y="48" width="1104" height="534" fill="#131210" stroke="#2a2520"/>
+  <text x="88" y="108" fill="#69b8a8" font-family="monospace" font-size="18" letter-spacing="3">FRONTIER INFRASTRUCTURE NOTES · 002</text>
+  <text x="88" y="205" fill="#ede8dd" font-family="Georgia, serif" font-size="60">Bring your own power</text>
+  <text x="88" y="254" fill="#a09383" font-family="monospace" font-size="21">AI data centres are becoming energy projects</text>
+  <line x1="88" y1="320" x2="1112" y2="320" stroke="#423a30"/>
+  <g font-family="monospace" font-size="16" text-anchor="middle">
+    <rect x="88" y="370" width="176" height="94" fill="#0c0b09" stroke="#423a30"/>
+    <text x="176" y="410" fill="#a09383">GENERATION</text>
+    <text x="176" y="440" fill="#6b6054">FIRM POWER</text>
+    <path d="M278 417H326" stroke="#a87820" stroke-width="2"/>
+    <path d="m314 409 12 8-12 8" fill="none" stroke="#a87820" stroke-width="2"/>
+    <rect x="340" y="370" width="176" height="94" fill="#0c0b09" stroke="#423a30"/>
+    <text x="428" y="410" fill="#a09383">GRID</text>
+    <text x="428" y="440" fill="#6b6054">QUEUE + LINES</text>
+    <path d="M530 417H578" stroke="#a87820" stroke-width="2"/>
+    <path d="m566 409 12 8-12 8" fill="none" stroke="#a87820" stroke-width="2"/>
+    <rect x="592" y="370" width="176" height="94" fill="#0c0b09" stroke="#423a30"/>
+    <text x="680" y="410" fill="#a09383">SUBSTATION</text>
+    <text x="680" y="440" fill="#6b6054">TRANSFORMERS</text>
+    <path d="M782 417H830" stroke="#a87820" stroke-width="2"/>
+    <path d="m818 409 12 8-12 8" fill="none" stroke="#a87820" stroke-width="2"/>
+    <rect x="844" y="370" width="268" height="94" fill="#0c0b09" stroke="#315f58"/>
+    <text x="978" y="410" fill="#69b8a8">AI CAMPUS</text>
+    <text x="978" y="440" fill="#6b6054">TIME-TO-POWER</text>
+  </g>
+  <path d="M176 464V514H978V464" fill="none" stroke="#315f58" stroke-width="2" stroke-dasharray="8 7"/>
+  <rect x="449" y="493" width="256" height="44" fill="#131210" stroke="#315f58"/>
+  <text x="577" y="521" fill="#69b8a8" font-family="monospace" font-size="15" text-anchor="middle">BYONG / ONSITE POWER</text>
+  <text x="88" y="555" fill="#6b6054" font-family="monospace" font-size="16">ALEXPAN.DEV / RESEARCH / ENERGY + GRID</text>
+</svg>

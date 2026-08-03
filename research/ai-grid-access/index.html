@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>带着电源来：AI数据中心正在变成能源项目 — Alex Pan</title>
+  <meta name="description" content="An investor-oriented research note on why grid access and time-to-power are turning AI data centres into energy projects, and where value is moving across generation, grid equipment and onsite power." />
+  <link rel="canonical" href="https://alexpan.dev/research/ai-grid-access/" />
+  <meta property="og:title" content="带着电源来：AI数据中心正在从用电客户变成能源项目" />
+  <meta property="og:description" content="真正稀缺的不是年度电量，而是在指定地点、指定时间获得可靠电力。监管变化、价值链迁移、公司观察与反证条件。" />
+  <meta property="og:url" content="https://alexpan.dev/research/ai-grid-access/" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-08-03" />
+  <meta property="article:author" content="Alex Pan" />
+  <meta property="og:image" content="https://alexpan.dev/assets/ai-infrastructure-grid.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Bring your own power: AI data centres are becoming energy projects",
+    "datePublished": "2026-08-03",
+    "dateModified": "2026-08-03",
+    "author": { "@type": "Person", "name": "Alex Pan", "url": "https://alexpan.dev" },
+    "publisher": { "@type": "Person", "name": "Alex Pan" },
+    "mainEntityOfPage": "https://alexpan.dev/research/ai-grid-access/",
+    "image": "https://alexpan.dev/assets/ai-infrastructure-grid.png"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/research/styles.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="/">Alex Pan</a>
+      <div class="nav-actions">
+        <a class="nav-link home-label" href="/research/methodology/"><span class="lang-zh">研究方法</span><span class="lang-en">Methodology</span></a>
+        <a class="nav-link" href="/research/"><span class="lang-zh">研究首页</span><span class="lang-en">Research</span></a>
+        <button class="lang-toggle" data-language-toggle type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="article-hero">
+    <div class="article-shell">
+      <div class="breadcrumb"><a href="/research/">Research</a><span>/</span><span>AI Infrastructure 002</span></div>
+      <div class="lang-zh">
+        <p class="eyebrow">Energy &amp; Grid · Investor Research Note</p>
+        <h1>带着电源来：AI数据中心正在从用电客户变成能源项目</h1>
+        <p class="hero-deck">真正稀缺的不是年度电量，而是在指定地点、指定时间获得可靠电力。并网队列、变压器、成本分摊和现场发电，正在改写AI算力的部署顺序。</p>
+      </div>
+      <div class="lang-en">
+        <p class="eyebrow">Energy &amp; Grid · Investor Research Note</p>
+        <h1>Bring your own power: AI data centres are becoming energy projects</h1>
+        <p class="hero-deck">The scarce input is not annual electricity. It is reliable power at a specific place and time. Queues, transformers, cost allocation and onsite generation are reshaping AI deployment.</p>
+      </div>
+      <div class="article-meta">
+        <span>Alex Pan</span><span>03 Aug 2026</span><span>13 min</span>
+        <span class="confidence lang-zh">判断置信度：中高</span><span class="confidence lang-en">Confidence: medium-high</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <img class="report-image" src="/assets/ai-infrastructure-grid.svg" alt="AI data-centre power path from generation through the grid and substation, with onsite generation" />
+
+    <div class="lang-zh">
+      <div class="thesis">核心判断：AI数据中心正从普通“用电客户”变成需要同时规划电源、输电和负荷的能源项目。未来两年，决定部署速度的关键指标将从算力芯片交付，扩展到“time-to-power”：项目多久能真正通电，以及谁为新增基础设施承担成本。</div>
+
+      <section class="article-section">
+        <h2>一、年度总电量回答不了真正的问题</h2>
+        <p>讨论AI用电时，人们最常问“未来需要多少太瓦时”。但对一个准备开工的数据中心，问题更具体：某个园区能否在18个月内取得数百兆瓦稳定容量，附近是否有输电余量，变压器和开关设备何时到货，极端天气下能否保持可靠。</p>
+        <p>NERC预计北美未来十年夏季峰值需求将增加超过224GW，比上一年预测高69%，其中AI和数字经济数据中心贡献大部分增量。IEA则估计，到2030年约20%的全球规划数据中心容量可能因电网约束而延迟。这并不意味着世界缺少发电量，而是电力没有在项目需要的地点和时间出现。</p>
+        <div class="power-visual">
+          <div class="stat-grid">
+            <div class="stat-box"><strong>224 GW</strong><span>北美十年夏季峰值需求增量<br />NERC 2025 LTRA</span></div>
+            <div class="stat-box"><strong>20%</strong><span>可能遭遇并网延迟的规划容量<br />IEA base case</span></div>
+            <div class="stat-box"><strong>2,500 GW</strong><span>全球等待并网的发电、储能与大负荷项目<br />IEA Electricity 2026</span></div>
+          </div>
+        </div>
+        <p>电网连接也不是简单的排队。一个大型负荷可能触发新的变电站、输电线路和发电资源。IEA指出，先进经济体的新输电线路通常需要4至8年，关键变压器和电缆的等待时间在三年内翻倍。于是“选址”正在变成能源工程，而不只是土地和网络延迟的选择。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>二、FERC正在重写大负荷接入规则</h2>
+        <p>2026年6月，FERC要求美国六个区域电网运营商在60天内解释或修改数据中心等大负荷的接入规则。这不是普通政策表态，而是对项目如何排队、谁付钱、负荷能否灵活运行，以及发电与负荷能否一起研究的制度重构。</p>
+        <h3>1. 不落地的项目也要承担成本</h3>
+        <p>FERC提出成本回收协议：如果电网为某个数据中心提前建设基础设施，而项目最终取消，普通居民不应承担这笔费用。它还要求提高项目成熟度门槛，减少同一个数据中心在多个地区“占位排队”导致的重复计算。</p>
+        <h3>2. 愿意限电的负荷可以更快接入</h3>
+        <p>非刚性输电服务允许数据中心在电网紧张时限制取电。项目以一部分运行灵活性换取更短的接入时间和更少的网络升级。这将使可调度工作负载、现场储能和多园区任务迁移从优化工具变成并网资产。</p>
+        <h3>3. Bring Your Own New Generation</h3>
+        <p>最重要的变化是BYONG，也就是“带着新增电源来”。新增发电与大型负荷不必在同一围墙内，只要电气距离足够近并被一起研究，就可能减少网络升级。AI园区由此不再只是向公用事业申请容量，而是带着燃机、燃料电池、储能或其他新增电源共同申报。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>三、价值从算力采购向“通电速度”迁移</h2>
+        <p>当一台GPU的经济寿命短于一条新输电线路的建设周期，提前一年通电本身就具有巨大价值。真正受益的未必是发电量最多的公司，而是能缩短建设路径、提供确定交付周期，并承担系统集成责任的公司。</p>
+        <table class="watch-table">
+          <thead><tr><th>公司</th><th>所处环节</th><th>已确认信号</th><th>下一项证据</th></tr></thead>
+          <tbody>
+            <tr><td>GE Vernova<br />NYSE: GEV</td><td>燃机、电网设备与电气化</td><td>燃机积压与预留槽位达116GW；2026年至今数据中心电气化订单超过50亿美元</td><td>预留槽位转为合同、产能兑现与利润率</td></tr>
+            <tr><td>Eaton<br />NYSE: ETN</td><td>变压器、开关设备与配电</td><td>Electrical Americas滚动订单增长42%，公司称由数据中心动能推动；电气业务积压增长48%</td><td>交付周期、扩产后的订单转化与价格能力</td></tr>
+            <tr><td>Bloom Energy<br />NYSE: BE</td><td>现场燃料电池发电</td><td>Oracle已签约1.2GW，主协议上限2.8GW；55天部署为公司披露案例</td><td>真实投运MW、燃料成本、可用率与项目利润</td></tr>
+            <tr><td>Quanta Services<br />NYSE: PWR</td><td>输电、变电站与电力施工</td><td>2025年底电力业务积压达362亿美元</td><td>数据中心相关收入拆分、工期与人力约束</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:18px; font-size:11px;">以上数字来自公司披露，只证明订单与积压信号，不证明最终市场份额或投资回报。这是一张研究观察名单，不是证券推荐。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>四、不能忽略的另一面</h2>
+        <ul>
+          <li><span class="risk-text">需求预测可能重复计算：</span>同一项目可能在多个地区申请接入，宣布的GW不能等同于最终投运。</li>
+          <li><span class="risk-text">灵活负荷可能比新建电源更便宜：</span>如果数据中心愿意限电、迁移任务或使用储能，部分昂贵的网络升级可以避免。</li>
+          <li><span class="risk-text">现场发电并不天然快速：</span>燃气供应、排放许可、社区反对和设备交期都可能重新形成瓶颈。</li>
+          <li><span class="risk-text">模型效率改变容量需求：</span>推理优化、芯片效率和更高利用率可能减少每单位AI产出的电力增量。</li>
+          <li><span class="risk-text">积压不等于收入：</span>槽位预留可能取消，扩产也可能让设备供需在周期后段正常化。</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>五、接下来真正要跟踪什么</h2>
+        <ul>
+          <li>六个RTO/ISO如何回应FERC命令，是否正式采用成本回收、灵活服务和BYONG流程。</li>
+          <li>项目披露从“宣布GW”转向“已通电MW”的速度，以及取消率是否上升。</li>
+          <li>燃机、变压器和开关设备交期是否开始缩短，新增产能是否压低议价能力。</li>
+          <li>数据中心是否签署可中断负荷合同，并实际在电网紧张时降低取电。</li>
+          <li>现场发电项目的燃料成本、排放许可、可用率和全生命周期成本。</li>
+        </ul>
+        <p>方向判断的置信度为中高：并网已经从后台工程问题升级为AI部署的核心约束，监管规则和企业订单都在响应。具体赢家的置信度更低，因为项目重复计算、技术路线和扩产周期仍可能改变价值分配。</p>
+      </section>
+
+      <section class="article-section" id="sources">
+        <h2>来源与证据等级</h2>
+        <ul class="source-list">
+          <li><span class="source-tier">T1</span><a href="https://www.ferc.gov/news-events/news/ferc-launches-aggressive-targeted-action-speed-large-load-integration" target="_blank" rel="noopener">FERC — Large Load Integration Orders, 18 Jun 2026</a><span class="source-note">美国联邦监管机构；用于六大区域、电价规则和改革范围。</span></li>
+          <li><span class="source-tier">T1</span><a href="https://www.ferc.gov/news-events/news/commissioner-rosners-remarks-large-load-show-cause-orders-e-7-e-12-june-18-2026" target="_blank" rel="noopener">FERC — Commissioner Rosner on cost recovery, flexible service and BYONG</a><span class="source-note">监管者一手解释；用于改革机制与政策意图。</span></li>
+          <li><span class="source-tier">T1</span><a href="https://www.iea.org/reports/energy-and-ai/ai-and-energy-security" target="_blank" rel="noopener">IEA — Energy and AI: AI and energy security</a><span class="source-note">独立公共机构；用于20%延迟风险和设备供应链。</span></li>
+          <li><span class="source-tier">T1</span><a href="https://www.iea.org/reports/electricity-2026/executive-summary" target="_blank" rel="noopener">IEA — Electricity 2026, Executive Summary</a><span class="source-note">用于全球并网队列、投资需求与灵活连接。</span></li>
+          <li><span class="source-tier">T1</span><a href="https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf" target="_blank" rel="noopener">NERC — 2025 Long-Term Reliability Assessment</a><span class="source-note">北美可靠性评估；用于峰值需求与数据中心驱动。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial" target="_blank" rel="noopener">GE Vernova — Q2 2026 results</a><span class="source-note">公司一手披露；订单与产能数据带有公司立场。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-reports-record-first-quarter-2026-results.html" target="_blank" rel="noopener">Eaton — Q1 2026 results</a><span class="source-note">公司一手披露；用于订单、积压和数据中心动能。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://investor.bloomenergy.com/press-releases/press-release-details/2026/Bloom-Energy-and-Oracle-Expand-Strategic-Partnership-to-Deploy-up-to-2-8-GW-to-Accelerate-AI-Infrastructure-Build-Out/default.aspx" target="_blank" rel="noopener">Bloom Energy — Oracle partnership, Apr 2026</a><span class="source-note">供应商披露；签约容量可验证，55天部署仍属公司案例。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://investors.quantaservices.com/_assets/_e85e2a5e6fe60c69e848b2fc49d6dcf2/quantaservices/db/894/10425/pdf/PWR%2B-%2B12.31.2025%2BER%2BOperational%2Band%2BFinancial%2BSummary.pdf" target="_blank" rel="noopener">Quanta Services — FY2025 operational and financial summary</a><span class="source-note">公司一手披露；用于电力业务积压，不用于推断数据中心份额。</span></li>
+        </ul>
+      </section>
+      <a class="series-link" href="/research/800v-ai-power/"><span>产业链下一层 · Power Delivery</span><strong>继续阅读：从54V到800V →</strong></a>
+    </div>
+
+    <div class="lang-en">
+      <div class="thesis">Core thesis: AI data centres are shifting from ordinary utility customers into energy projects that must coordinate generation, transmission and load. Over the next two years, deployment will increasingly be judged by time-to-power: when a site can energise, and who absorbs the cost of the infrastructure built for it.</div>
+
+      <section class="article-section">
+        <h2>1. Annual electricity is the wrong question</h2>
+        <p>Most AI energy debates begin with terawatt-hours. A project developer faces a narrower constraint: can a specific campus obtain hundreds of megawatts of reliable capacity within 18 months? Is nearby transmission available? When will transformers and switchgear arrive? Can the system remain reliable during extreme weather?</p>
+        <p>NERC forecasts more than 224GW of additional North American summer peak demand over ten years, 69% above its prior forecast, with AI and digital-economy data centres accounting for most of the increase. The IEA estimates grid constraints could delay around 20% of global data-centre capacity planned through 2030. The world may have enough annual energy while lacking power at the right place and time.</p>
+        <div class="power-visual">
+          <div class="stat-grid">
+            <div class="stat-box"><strong>224 GW</strong><span>Ten-year North American summer peak growth<br />NERC 2025 LTRA</span></div>
+            <div class="stat-box"><strong>20%</strong><span>Planned capacity at risk of connection delay<br />IEA base case</span></div>
+            <div class="stat-box"><strong>2,500 GW</strong><span>Generation, storage and large-load projects in queues<br />IEA Electricity 2026</span></div>
+          </div>
+        </div>
+        <p>Interconnection is not a ticketing system. A large load can require substations, transmission and generation. The IEA notes that new transmission often takes four to eight years in advanced economies, while lead times for transformers and cables have doubled in three years. Site selection is becoming energy engineering.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>2. FERC is rewriting large-load access</h2>
+        <p>In June 2026, FERC directed all six US regional grid operators to justify or change their large-load tariffs within 60 days. The action targets how projects enter queues, who pays, how flexible loads can operate, and whether generation and demand can be studied together.</p>
+        <h3>Projects that disappear should still pay</h3>
+        <p>Cost Recovery Agreements are intended to keep households from paying for infrastructure built for a data centre that never arrives. Escalating readiness requirements also target speculative projects that reserve capacity in several regions and distort forecasts.</p>
+        <h3>Flexible load can connect faster</h3>
+        <p>Non-firm transmission lets data centres limit grid withdrawals under constrained conditions. They exchange operating flexibility for faster access and fewer network upgrades. Schedulable workloads, storage and cross-campus task migration may therefore become interconnection assets.</p>
+        <h3>Bring Your Own New Generation</h3>
+        <p>BYONG is the structural change. A new generator and large load do not need to share a fence. If they are electrically proximate and studied together, they may require fewer upgrades. AI campuses are beginning to arrive with turbines, fuel cells, storage or other supply instead of only requesting utility capacity.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>3. Value is migrating toward time-to-power</h2>
+        <p>When a GPU's economic life is shorter than a transmission build, energising one year earlier has substantial value. The winners may be less about who generates the most electricity and more about who shortens deployment, offers credible delivery dates and accepts system responsibility.</p>
+        <table class="watch-table">
+          <thead><tr><th>Company</th><th>Layer</th><th>Confirmed signal</th><th>Next evidence</th></tr></thead>
+          <tbody>
+            <tr><td>GE Vernova<br />NYSE: GEV</td><td>Turbines, grid equipment and electrification</td><td>116GW gas equipment backlog plus slot reservations; over $5B of data-centre electrification orders YTD</td><td>Reservations converting, capacity delivery and margins</td></tr>
+            <tr><td>Eaton<br />NYSE: ETN</td><td>Transformers, switchgear and distribution</td><td>Electrical Americas rolling orders +42%, attributed to data-centre momentum; electrical backlog +48%</td><td>Lead times, conversion and pricing after expansion</td></tr>
+            <tr><td>Bloom Energy<br />NYSE: BE</td><td>Onsite fuel-cell generation</td><td>1.2GW contracted with Oracle under a 2.8GW framework; 55-day deployment is a company-reported case</td><td>Energised MW, fuel cost, availability and project margins</td></tr>
+            <tr><td>Quanta Services<br />NYSE: PWR</td><td>Transmission, substations and construction</td><td>$36.2B electric segment backlog at year-end 2025</td><td>Data-centre revenue, project duration and labour constraints</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:18px; font-size:11px;">Company disclosures show order and backlog signals, not future market share or returns. This is a research watchlist, not a security recommendation.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>4. The counter-case matters</h2>
+        <ul>
+          <li><span class="risk-text">Forecasts may double count demand:</span> one project can apply in several regions; announced gigawatts are not energised capacity.</li>
+          <li><span class="risk-text">Flexibility may beat new generation:</span> curtailment, workload migration and storage can avoid part of the buildout.</li>
+          <li><span class="risk-text">Onsite power is not automatically fast:</span> gas supply, emissions permits, community opposition and equipment lead times can become new bottlenecks.</li>
+          <li><span class="risk-text">Efficiency changes capacity needs:</span> inference optimisation, better chips and higher utilisation can reduce incremental power per unit of AI output.</li>
+          <li><span class="risk-text">Backlog is not revenue:</span> slot reservations can be cancelled and manufacturing expansion can normalise supply.</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>5. Milestones that matter next</h2>
+        <ul>
+          <li>How six RTOs and ISOs answer FERC, and whether cost recovery, flexible service and BYONG become tariff rules.</li>
+          <li>Whether disclosures move from announced GW to energised MW, and whether cancellation rates rise.</li>
+          <li>Whether turbine, transformer and switchgear lead times decline as new capacity enters service.</li>
+          <li>Whether data centres sign interruptible-load contracts and actually reduce withdrawals during stressed periods.</li>
+          <li>The fuel cost, permits, availability and lifetime economics of onsite generation.</li>
+        </ul>
+        <p>Confidence in the direction is medium-high: interconnection has moved from a back-office engineering issue to a core AI deployment constraint, and both regulation and orders are responding. Confidence in specific winners is lower because double counting, technology choices and capacity cycles can still change value allocation.</p>
+      </section>
+
+      <section class="article-section" id="sources-en">
+        <h2>Sources and evidence tiers</h2>
+        <ul class="source-list">
+          <li><span class="source-tier">T1</span><a href="https://www.ferc.gov/news-events/news/ferc-launches-aggressive-targeted-action-speed-large-load-integration" target="_blank" rel="noopener">FERC — Large Load Integration Orders, 18 Jun 2026</a><span class="source-note">Federal regulator; scope, regions and tariff reform.</span></li>
+          <li><span class="source-tier">T1</span><a href="https://www.ferc.gov/news-events/news/commissioner-rosners-remarks-large-load-show-cause-orders-e-7-e-12-june-18-2026" target="_blank" rel="noopener">FERC — Cost recovery, flexible service and BYONG</a><span class="source-note">First-party regulatory explanation and intent.</span></li>
+          <li><span class="source-tier">T1</span><a href="https://www.iea.org/reports/energy-and-ai/ai-and-energy-security" target="_blank" rel="noopener">IEA — Energy and AI: AI and energy security</a><span class="source-note">Independent public institution; delay risk and equipment supply chain.</span></li>
+          <li><span class="source-tier">T1</span><a href="https://www.iea.org/reports/electricity-2026/executive-summary" target="_blank" rel="noopener">IEA — Electricity 2026, Executive Summary</a><span class="source-note">Queues, grid investment and flexible connection.</span></li>
+          <li><span class="source-tier">T1</span><a href="https://www.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf" target="_blank" rel="noopener">NERC — 2025 Long-Term Reliability Assessment</a><span class="source-note">North American peak-demand and data-centre forecasts.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.gevernova.com/news/press-releases/ge-vernova-reports-second-quarter-2026-financial-results-raises-2026-financial" target="_blank" rel="noopener">GE Vernova — Q2 2026 results</a><span class="source-note">Company-reported orders and capacity.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.eaton.com/us/en-us/company/news-insights/news-releases/2026/eaton-reports-record-first-quarter-2026-results.html" target="_blank" rel="noopener">Eaton — Q1 2026 results</a><span class="source-note">Company-reported orders, backlog and demand driver.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://investor.bloomenergy.com/press-releases/press-release-details/2026/Bloom-Energy-and-Oracle-Expand-Strategic-Partnership-to-Deploy-up-to-2-8-GW-to-Accelerate-AI-Infrastructure-Build-Out/default.aspx" target="_blank" rel="noopener">Bloom Energy — Oracle partnership, Apr 2026</a><span class="source-note">Contracted capacity is evidence; deployment speed remains a vendor case.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://investors.quantaservices.com/_assets/_e85e2a5e6fe60c69e848b2fc49d6dcf2/quantaservices/db/894/10425/pdf/PWR%2B-%2B12.31.2025%2BER%2BOperational%2Band%2BFinancial%2BSummary.pdf" target="_blank" rel="noopener">Quanta Services — FY2025 operational and financial summary</a><span class="source-note">Company-reported electric backlog; no inference about data-centre share.</span></li>
+        </ul>
+      </section>
+      <a class="series-link" href="/research/800v-ai-power/"><span>Next layer · Power Delivery</span><strong>Continue: From 54V to 800V →</strong></a>
+    </div>
+  </main>
+
+  <section class="feedback-band" id="feedback">
+    <div class="article-shell feedback-grid">
+      <div class="feedback-copy lang-zh"><p class="eyebrow">Reader signal</p><h2>这份研究对你有用吗？</h2><p>反馈会直接进入我的邮箱。我会用它决定下一篇研究的技术深度、赛道和展示方式。</p></div>
+      <div class="feedback-copy lang-en"><p class="eyebrow">Reader signal</p><h2>Was this research useful?</h2><p>Your response goes directly to my inbox and will shape the depth, topic and format of the next note.</p></div>
+      <form class="feedback-form" action="https://formsubmit.co/xiongmaopan7@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Frontier Notes feedback: AI data-center grid access" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://alexpan.dev/research/ai-grid-access/?feedback=thanks#feedback" />
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" />
+        <p class="thanks-note lang-zh" data-feedback-thanks>谢谢，反馈已经送达。</p>
+        <p class="thanks-note lang-en" data-feedback-thanks>Thank you. Your feedback was sent.</p>
+        <fieldset>
+          <legend><span class="lang-zh">请选择最接近的一项</span><span class="lang-en">Choose the closest response</span></legend>
+          <div class="feedback-options">
+            <label class="feedback-option"><input type="radio" name="signal" value="useful" required /><span class="lang-zh">有用，继续这个方向</span><span class="lang-en">Useful, continue</span></label>
+            <label class="feedback-option"><input type="radio" name="signal" value="too-technical" /><span class="lang-zh">太技术，需要更直白</span><span class="lang-en">Too technical</span></label>
+            <label class="feedback-option"><input type="radio" name="signal" value="need-more-evidence" /><span class="lang-zh">判断有趣，但证据不足</span><span class="lang-en">Needs more evidence</span></label>
+            <label class="feedback-option"><input type="radio" name="signal" value="want-follow-up" /><span class="lang-zh">希望跟进这个主题</span><span class="lang-en">I want a follow-up</span></label>
+          </div>
+        </fieldset>
+        <textarea name="message" placeholder="你的判断、反对意见或希望研究的公司 / Your view, objection or company to research"></textarea>
+        <input type="email" name="email" placeholder="Email（可选 / optional）" />
+        <button class="feedback-submit" type="submit"><span class="lang-zh">发送反馈</span><span class="lang-en">Send feedback</span></button>
+        <p class="form-note lang-zh">提交即表示同意将以上内容发送至 Alex 的邮箱。不会加入营销名单。</p>
+        <p class="form-note lang-en">Submitting sends this response to Alex's inbox. No marketing list.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer"><div class="article-shell footer-inner"><div>© <span data-current-year></span> Alex Pan · Frontier Infrastructure Notes</div><span class="lang-zh">独立研究，不构成投资建议。</span><span class="lang-en">Independent research. Not investment advice.</span></div></footer>
+  <script src="/research/script.js"></script>
+</body>
+</html>
