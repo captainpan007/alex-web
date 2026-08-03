@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>从54V到800V：AI数据中心供电链重构 — Alex Pan</title>
+  <meta name="description" content="An investor-oriented research note on how megawatt AI racks are shifting data-centre power delivery from 54V toward 800V DC, and which suppliers merit monitoring." />
+  <link rel="canonical" href="https://alexpan.dev/research/800v-ai-power/" />
+  <meta property="og:title" content="从54V到800V：兆瓦级AI机架正在重写数据中心供电链" />
+  <meta property="og:description" content="GPU之外，一场从电网到芯片的供电架构迁移正在展开。关键受益环节、反证条件和2027年前里程碑。" />
+  <meta property="og:url" content="https://alexpan.dev/research/800v-ai-power/" />
+  <meta property="og:type" content="article" />
+  <meta property="article:published_time" content="2026-08-03" />
+  <meta property="article:author" content="Alex Pan" />
+  <meta property="og:image" content="https://alexpan.dev/assets/ai-infrastructure-800v.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "From 54V to 800V: megawatt AI racks are rewriting data-centre power delivery",
+    "datePublished": "2026-08-03",
+    "dateModified": "2026-08-03",
+    "author": { "@type": "Person", "name": "Alex Pan", "url": "https://alexpan.dev" },
+    "publisher": { "@type": "Person", "name": "Alex Pan" },
+    "mainEntityOfPage": "https://alexpan.dev/research/800v-ai-power/",
+    "image": "https://alexpan.dev/assets/ai-infrastructure-800v.png"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/research/styles.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="/">Alex Pan</a>
+      <div class="nav-actions">
+        <a class="nav-link home-label" href="/research/methodology/">
+          <span class="lang-zh">研究方法</span><span class="lang-en">Methodology</span>
+        </a>
+        <a class="nav-link" href="/research/">
+          <span class="lang-zh">研究首页</span><span class="lang-en">Research</span>
+        </a>
+        <button class="lang-toggle" data-language-toggle type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="article-hero">
+    <div class="article-shell">
+      <div class="breadcrumb"><a href="/research/">Research</a><span>/</span><span>AI Infrastructure 001</span></div>
+      <div class="lang-zh">
+        <p class="eyebrow">Power Delivery · Investor Research Note</p>
+        <h1>从54V到800V：兆瓦级AI机架正在重写数据中心供电链</h1>
+        <p class="hero-deck">GPU仍在舞台中央，但电流、铜、转换效率和维护方式，可能决定下一代AI基础设施能否按计划交付。</p>
+      </div>
+      <div class="lang-en">
+        <p class="eyebrow">Power Delivery · Investor Research Note</p>
+        <h1>From 54V to 800V: megawatt AI racks are rewriting data-centre power delivery</h1>
+        <p class="hero-deck">GPUs remain centre stage, but current, copper, conversion efficiency and serviceability may determine whether the next AI buildout arrives on schedule.</p>
+      </div>
+      <div class="article-meta">
+        <span>Alex Pan</span>
+        <span>03 Aug 2026</span>
+        <span>12 min</span>
+        <span class="confidence lang-zh">判断置信度：中高</span>
+        <span class="confidence lang-en">Confidence: medium-high</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <img class="report-image" src="/assets/ai-infrastructure-800v.svg" alt="800V AI data-centre power delivery from the grid to the GPU rack" />
+    <div class="lang-zh">
+      <div class="thesis">核心判断：800V直流不是一次普通的节能升级，而是为了让兆瓦级AI机架在物理上可实现。若它按计划从2027年开始进入部署，价值将从GPU进一步扩散到供配电系统、功率半导体、保护器件、连接器和固态变压器。</div>
+
+      <section class="article-section">
+        <h2>一、为什么54V开始碰到物理极限</h2>
+        <p>电功率等于电压乘以电流。机架功率持续上升，而电压仍停留在54V时，就只能通过更大的电流输送能量。结果是更粗的铜排、更大的连接器、更多热量，以及更多被电源设备占据的机架空间。</p>
+        <p>NVIDIA给出的工程估算是：当单机架达到1MW时，54V方案可能需要约200公斤铜排；如果沿用现有电源架设计，电源设备本身可能占满大部分机架空间。这里的数据来自架构推动方，应视为厂商工程估算，而不是独立审计结果。</p>
+
+        <div class="power-visual" role="img" aria-label="Traditional power delivery compared with 800V direct-current architecture">
+          <div class="flow-label">TODAY · MULTIPLE CONVERSION STAGES</div>
+          <div class="flow-row">
+            <div class="flow-node">GRID<br />AC</div><div class="flow-arrow">→</div>
+            <div class="flow-node">UPS / PDU<br />AC</div><div class="flow-arrow">→</div>
+            <div class="flow-node">POWER SHELF<br />54V DC</div><div class="flow-arrow">→</div>
+            <div class="flow-node">GPU<br />CORE</div>
+          </div>
+          <div class="flow-row">
+            <div class="flow-node">GRID<br />AC</div><div class="flow-arrow">→</div>
+            <div class="flow-node highlight">CENTRAL CONVERSION<br />800V DC</div><div class="flow-arrow">→</div>
+            <div class="flow-node highlight">RACK CONVERSION<br />50V / 12V / 6V</div><div class="flow-arrow">→</div>
+            <div class="flow-node">GPU<br />CORE</div>
+          </div>
+          <div class="flow-label" style="margin-top:12px; margin-bottom:0;">EMERGING · FEWER CONVERSIONS, LOWER CURRENT, MORE COMPUTE SPACE</div>
+        </div>
+
+        <p>800V方案把交流转直流的位置向上游移动，再用高压直流送到机架附近。更高电压意味着同等功率下更低电流，从而减少铜和布线体积，并释放机架空间。NVIDIA计划从2027年起用这一架构支持1MW级机架；Schneider Electric则认为，近期更现实的路径是先使用邻近计算机架的独立“电源机架”，而不是马上重建整个数据中心。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>二、真正值得观察的不是标准宣布，而是价值链迁移</h2>
+        <p>宣布合作只能证明行业正在协调，不能证明收入已经产生。投资上更重要的问题是：哪个环节从可选项变成必需品，谁能通过客户认证，谁能稳定量产。</p>
+        <h3>1. 从电网到800V母线</h3>
+        <p>Eaton、Schneider Electric、Vertiv和ABB等系统厂商负责把新架构变成可以设计、施工和维护的基础设施。Eaton已经发布包含超级电容、母线、直流连接器和备用电源的参考设计。它们的优势不只是单一器件，而是认证、服务网络和系统责任能力。</p>
+        <h3>2. 从800V到芯片核心</h3>
+        <p>Infineon正在覆盖800V到50V、12V乃至6V的转换，并把Si、SiC和GaN用于不同功率级。值得观察的并不是“参与NVIDIA生态”这一标题，而是相关产品何时进入MGX系统、数据中心业务收入是否单独可见。</p>
+        <h3>3. 新材料功率半导体</h3>
+        <p>Navitas代表更高风险的小型参与者。公司已经展示800V到50V的10kW GaN平台并开始客户送样，但2025年第四季度收入只有730万美元，经营仍亏损。它更像“技术与市场同时需要兑现”的观察标的，而不是已经验证的受益者。</p>
+        <h3>4. 固态变压器与一体化备用电源</h3>
+        <p>私人公司Heron Power提出把34.5kV交流直接转换为800V直流，并将短时备用电源整合进去。这个方向可能减少低压变压器、UPS和配电层级，但目前最关键的证据不是标称98.5%效率，而是实际数据中心试点、可靠性和批量交付能力。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>三、首批观察名单</h2>
+        <table class="watch-table">
+          <thead><tr><th>公司</th><th>所处环节</th><th>已确认信号</th><th>下一项证据</th></tr></thead>
+          <tbody>
+            <tr><td>Eaton<br />NYSE: ETN</td><td>供配电系统</td><td>发布800V参考架构</td><td>订单、项目部署与数据中心积压</td></tr>
+            <tr><td>Infineon<br />FSE: IFX</td><td>Si / SiC / GaN转换与保护</td><td>2026年加入MGX生态</td><td>量产设计导入与收入贡献</td></tr>
+            <tr><td>Navitas<br />Nasdaq: NVTS</td><td>GaN / SiC器件</td><td>平台展示并进入送样阶段</td><td>客户认证、设计胜出和现金消耗</td></tr>
+            <tr><td>Heron Power<br />Private</td><td>固态变压器与SuperBBU</td><td>发布34.5kV AC至800V DC方案</td><td>真实客户、现场运行和制造能力</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:18px; font-size:11px;">这是一张研究观察名单，不是证券推荐。公司被列入只表示其处于相关价值链，不代表能够获得订单或形成超额回报。</p>
+      </section>
+
+      <section class="article-section">
+        <h2>四、什么情况会证明这个判断错了</h2>
+        <ul>
+          <li><span class="risk-text">机架密度没有按路线图上升：</span>模型效率、分布式计算或客户经济性使1MW机架需求推迟。</li>
+          <li><span class="risk-text">运营商选择其他路径：</span>继续使用交流供电、±400V方案，或把高密度限制在少数专用设施。</li>
+          <li><span class="risk-text">标准长期分裂：</span>连接器、接地、保护和备用电源标准不统一，拖慢认证和采购。</li>
+          <li><span class="risk-text">效率收益被复杂性抵消：</span>高压直流维护、安全培训和故障隔离增加成本。</li>
+          <li><span class="risk-text">供应商只有合作公告：</span>样品无法转为量产，或系统厂商把价值重新内部化。</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>五、2027年前应跟踪的里程碑</h2>
+        <ul>
+          <li>NVIDIA Kyber及Rubin Ultra相关系统是否按路线采用800V输入。</li>
+          <li>OCP及行业联盟是否形成连接器、保护、接地和备用电源的可执行规范。</li>
+          <li>系统厂商是否披露真实客户部署，而不只是实验室展示或参考设计。</li>
+          <li>Navitas等器件供应商是否从送样进入设计胜出、量产和可见收入。</li>
+          <li>Heron等新架构公司是否获得数据中心试点，并公布运行可靠性证据。</li>
+        </ul>
+        <p>方向本身的置信度为中高：传统低压架构确实面临功率密度限制，产业链也在形成。采用速度和最终赢家的置信度明显更低，因此现阶段应把800V视为需要持续验证的基础设施迁移，而不是已经完成的投资结论。</p>
+      </section>
+
+      <section class="article-section" id="sources">
+        <h2>来源与证据等级</h2>
+        <ul class="source-list">
+          <li><span class="source-tier">T1</span><a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA — Energy and AI, Executive Summary</a><span class="source-note">独立公共机构；用于全球用电需求和项目延迟风险。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/" target="_blank" rel="noopener">NVIDIA — 800 VDC Architecture Will Power the Next Generation of AI Factories</a><span class="source-note">架构推动方；用于路线图和工程估算，需注意厂商立场。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.se.com/ww/en/insights/ai-and-technology/artificial-intelligence/vdc-powering-the-future-of-ai-data-centers/" target="_blank" rel="noopener">Schneider Electric — 800VDC: Powering the future of AI data centers</a><span class="source-note">系统厂商；用于实施路径、保护和运维风险。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.eaton.com/us/en-us/company/news-insights/news-releases/2025/eaton-unveils-next-generation-architecture.html" target="_blank" rel="noopener">Eaton — 800 VDC reference architecture</a><span class="source-note">公司一手资料；用于产品范围，不用于证明市场份额。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.infineon.com/press-release/2026/infxx202605-092" target="_blank" rel="noopener">Infineon — Joins NVIDIA MGX AI Factory Ecosystem</a><span class="source-note">公司一手资料；用于产品能力和合作状态。</span></li>
+          <li><span class="source-tier">T2</span><a href="https://ir.navitassemi.com/news-releases/news-release-details/navitas-semiconductor-announces-fourth-quarter-and-full-year-0" target="_blank" rel="noopener">Navitas — FY2025 financial results</a><span class="source-note">投资者关系资料；用于送样、收入、亏损和风险披露。</span></li>
+          <li><span class="source-tier">T3</span><a href="https://heronpower.com/product/data-centers" target="_blank" rel="noopener">Heron Power — Data-center product page</a><span class="source-note">早期私人公司自述；所有性能指标仍需客户和现场数据验证。</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="lang-en">
+      <div class="thesis">Core thesis: 800V DC is not a routine efficiency upgrade. It is an architectural response to make megawatt AI racks physically workable. If deployment begins on schedule from 2027, value may spread beyond GPUs into power systems, power semiconductors, protection, connectors and solid-state transformers.</div>
+
+      <section class="article-section">
+        <h2>1. Why 54V is approaching a physical limit</h2>
+        <p>Electrical power equals voltage multiplied by current. If rack power keeps rising while voltage remains at 54V, current must rise sharply. That means thicker copper busbars, larger connectors, more heat and more rack space occupied by power equipment.</p>
+        <p>NVIDIA estimates that a 1MW rack using 54V distribution could require roughly 200kg of copper busbar, while legacy power shelves could consume most of the rack. These figures come from the architecture sponsor and should be treated as vendor engineering estimates, not independently audited outcomes.</p>
+
+        <div class="power-visual" role="img" aria-label="Traditional power delivery compared with 800V direct-current architecture">
+          <div class="flow-label">TODAY · MULTIPLE CONVERSION STAGES</div>
+          <div class="flow-row">
+            <div class="flow-node">GRID<br />AC</div><div class="flow-arrow">→</div>
+            <div class="flow-node">UPS / PDU<br />AC</div><div class="flow-arrow">→</div>
+            <div class="flow-node">POWER SHELF<br />54V DC</div><div class="flow-arrow">→</div>
+            <div class="flow-node">GPU<br />CORE</div>
+          </div>
+          <div class="flow-row">
+            <div class="flow-node">GRID<br />AC</div><div class="flow-arrow">→</div>
+            <div class="flow-node highlight">CENTRAL CONVERSION<br />800V DC</div><div class="flow-arrow">→</div>
+            <div class="flow-node highlight">RACK CONVERSION<br />50V / 12V / 6V</div><div class="flow-arrow">→</div>
+            <div class="flow-node">GPU<br />CORE</div>
+          </div>
+          <div class="flow-label" style="margin-top:12px; margin-bottom:0;">EMERGING · FEWER CONVERSIONS, LOWER CURRENT, MORE COMPUTE SPACE</div>
+        </div>
+
+        <p>The 800V approach moves AC-to-DC conversion upstream and distributes high-voltage DC closer to the rack. Higher voltage means lower current for the same power, reducing copper and wiring volume while freeing compute space. NVIDIA targets 800V support for 1MW-class racks from 2027. Schneider Electric argues that the near-term path is likely to use dedicated power racks adjacent to compute, rather than rebuilding an entire facility at once.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>2. The investable question is value-chain migration</h2>
+        <p>A partnership announcement proves coordination, not revenue. The more useful questions are which components become mandatory, who clears customer qualification, and who can manufacture reliably at scale.</p>
+        <h3>Grid to 800V bus</h3>
+        <p>System vendors such as Eaton, Schneider Electric, Vertiv and ABB must turn the architecture into infrastructure that can be designed, installed and serviced. Eaton has published a reference design spanning supercapacitors, busbars, DC connectors and backup power. Their advantage is system accountability and service reach, not merely a component.</p>
+        <h3>800V to the processor core</h3>
+        <p>Infineon is addressing conversion from 800V to 50V, 12V and even 6V across silicon, SiC and GaN. The milestone is not ecosystem membership. It is entry into shipping MGX systems and a visible contribution to data-centre revenue.</p>
+        <h3>Wide-bandgap power semiconductors</h3>
+        <p>Navitas represents a smaller, higher-risk participant. It has demonstrated a 10kW 800V-to-50V GaN platform and begun customer sampling, but Q4 2025 revenue was only $7.3 million and operations remained loss-making. Both the technology and the market must convert.</p>
+        <h3>Solid-state transformers and integrated backup</h3>
+        <p>Private company Heron Power proposes direct 34.5kV AC-to-800V DC conversion with integrated short-duration backup. The architecture could remove several legacy layers, but claimed 98.5% efficiency matters less than customer pilots, field reliability and manufacturing capacity.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>3. Initial watchlist</h2>
+        <table class="watch-table">
+          <thead><tr><th>Company</th><th>Layer</th><th>Confirmed signal</th><th>Next evidence</th></tr></thead>
+          <tbody>
+            <tr><td>Eaton<br />NYSE: ETN</td><td>Power systems</td><td>Published 800V reference architecture</td><td>Orders, deployments and data-centre backlog</td></tr>
+            <tr><td>Infineon<br />FSE: IFX</td><td>Si / SiC / GaN conversion and protection</td><td>Joined MGX ecosystem in 2026</td><td>Production design-ins and revenue contribution</td></tr>
+            <tr><td>Navitas<br />Nasdaq: NVTS</td><td>GaN / SiC devices</td><td>Platforms demonstrated; customer sampling</td><td>Qualifications, design wins and cash burn</td></tr>
+            <tr><td>Heron Power<br />Private</td><td>Solid-state transformer and SuperBBU</td><td>Published 34.5kV AC-to-800V DC product</td><td>Customers, field operation and manufacturing</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:18px; font-size:11px;">This is a research watchlist, not a security recommendation. Inclusion indicates exposure to the value chain, not an expectation of orders or excess returns.</p>
+      </section>
+
+      <section class="article-section">
+        <h2>4. What would falsify the thesis</h2>
+        <ul>
+          <li><span class="risk-text">Rack density misses the roadmap:</span> model efficiency, distributed computing or customer economics delay demand for 1MW racks.</li>
+          <li><span class="risk-text">Operators choose another path:</span> AC remains dominant, ±400V wins, or high density is confined to a small number of facilities.</li>
+          <li><span class="risk-text">Standards remain fragmented:</span> connectors, grounding, protection and backup standards delay qualification.</li>
+          <li><span class="risk-text">Complexity absorbs efficiency gains:</span> high-voltage DC maintenance, safety training and fault isolation raise costs.</li>
+          <li><span class="risk-text">Partnerships never become production:</span> samples fail to ramp or system vendors internalise the value.</li>
+        </ul>
+      </section>
+
+      <section class="article-section">
+        <h2>5. Milestones to watch before 2027</h2>
+        <ul>
+          <li>Whether NVIDIA Kyber and Rubin Ultra systems ship with the planned 800V input architecture.</li>
+          <li>Whether OCP and industry groups publish implementable specifications for connectors, protection, grounding and backup.</li>
+          <li>Whether system vendors disclose customer deployments rather than laboratory demonstrations.</li>
+          <li>Whether component suppliers move from sampling to design wins, production and visible revenue.</li>
+          <li>Whether emerging architectures such as Heron secure data-centre pilots and publish operating evidence.</li>
+        </ul>
+        <p>Confidence in the direction is medium-high: legacy low-voltage systems face real density constraints and an ecosystem is forming. Confidence in timing and winners is much lower. For now, 800V should be treated as an infrastructure transition under active verification, not a finished investment conclusion.</p>
+      </section>
+
+      <section class="article-section" id="sources-en">
+        <h2>Sources and evidence tiers</h2>
+        <ul class="source-list">
+          <li><span class="source-tier">T1</span><a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA — Energy and AI, Executive Summary</a><span class="source-note">Independent public institution; demand and project-delay risk.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/" target="_blank" rel="noopener">NVIDIA — 800 VDC Architecture</a><span class="source-note">Architecture sponsor; roadmap and engineering estimates carry vendor bias.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.se.com/ww/en/insights/ai-and-technology/artificial-intelligence/vdc-powering-the-future-of-ai-data-centers/" target="_blank" rel="noopener">Schneider Electric — 800VDC implementation framework</a><span class="source-note">System vendor; implementation and operational risks.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.eaton.com/us/en-us/company/news-insights/news-releases/2025/eaton-unveils-next-generation-architecture.html" target="_blank" rel="noopener">Eaton — 800 VDC reference architecture</a><span class="source-note">First-party product evidence, not evidence of market share.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://www.infineon.com/press-release/2026/infxx202605-092" target="_blank" rel="noopener">Infineon — NVIDIA MGX ecosystem announcement</a><span class="source-note">First-party capability and partnership status.</span></li>
+          <li><span class="source-tier">T2</span><a href="https://ir.navitassemi.com/news-releases/news-release-details/navitas-semiconductor-announces-fourth-quarter-and-full-year-0" target="_blank" rel="noopener">Navitas — FY2025 financial results</a><span class="source-note">Sampling, revenue, losses and disclosed risks.</span></li>
+          <li><span class="source-tier">T3</span><a href="https://heronpower.com/product/data-centers" target="_blank" rel="noopener">Heron Power — Data-centre product page</a><span class="source-note">Early private-company claims requiring customer and field validation.</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <section class="feedback-band" id="feedback">
+    <div class="article-shell feedback-grid">
+      <div class="feedback-copy lang-zh">
+        <p class="eyebrow">Reader signal</p>
+        <h2>这份研究对你有用吗？</h2>
+        <p>反馈会直接进入我的邮箱。我会用它决定下一篇研究的技术深度、赛道和展示方式。</p>
+      </div>
+      <div class="feedback-copy lang-en">
+        <p class="eyebrow">Reader signal</p>
+        <h2>Was this research useful?</h2>
+        <p>Your response goes directly to my inbox and will shape the depth, topic and format of the next note.</p>
+      </div>
+      <form class="feedback-form" action="https://formsubmit.co/xiongmaopan7@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Frontier Notes feedback: 800V AI power" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://alexpan.dev/research/800v-ai-power/?feedback=thanks#feedback" />
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" />
+        <p class="thanks-note lang-zh" data-feedback-thanks>谢谢，反馈已经送达。</p>
+        <p class="thanks-note lang-en" data-feedback-thanks>Thank you. Your feedback was sent.</p>
+        <fieldset>
+          <legend><span class="lang-zh">请选择最接近的一项</span><span class="lang-en">Choose the closest response</span></legend>
+          <div class="feedback-options">
+            <label class="feedback-option"><input type="radio" name="signal" value="useful" required /><span class="lang-zh">有用，继续这个方向</span><span class="lang-en">Useful, continue</span></label>
+            <label class="feedback-option"><input type="radio" name="signal" value="too-technical" /><span class="lang-zh">太技术，需要更直白</span><span class="lang-en">Too technical</span></label>
+            <label class="feedback-option"><input type="radio" name="signal" value="need-more-evidence" /><span class="lang-zh">判断有趣，但证据不足</span><span class="lang-en">Needs more evidence</span></label>
+            <label class="feedback-option"><input type="radio" name="signal" value="want-follow-up" /><span class="lang-zh">希望跟进这个主题</span><span class="lang-en">I want a follow-up</span></label>
+          </div>
+        </fieldset>
+        <textarea name="message" placeholder="你的判断、反对意见或希望研究的公司 / Your view, objection or company to research"></textarea>
+        <input type="email" name="email" placeholder="Email（可选 / optional）" />
+        <button class="feedback-submit" type="submit"><span class="lang-zh">发送反馈</span><span class="lang-en">Send feedback</span></button>
+        <p class="form-note lang-zh">提交即表示同意将以上内容发送至 Alex 的邮箱。不会加入营销名单。</p>
+        <p class="form-note lang-en">Submitting sends this response to Alex's inbox. No marketing list.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="article-shell footer-inner">
+      <div>© <span data-current-year></span> Alex Pan · Frontier Infrastructure Notes</div>
+      <span class="lang-zh">独立研究，不构成投资建议。</span>
+      <span class="lang-en">Independent research. Not investment advice.</span>
+    </div>
+  </footer>
+  <script src="/research/script.js"></script>
+</body>
+</html>

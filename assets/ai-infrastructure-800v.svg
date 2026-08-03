@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">800V AI infrastructure research</title>
+  <desc id="desc">A technical editorial graphic showing power moving from the grid through 800 volt direct current distribution to an AI rack.</desc>
+  <rect width="1200" height="630" fill="#0c0b09"/>
+  <rect x="48" y="48" width="1104" height="534" fill="#131210" stroke="#2a2520"/>
+  <text x="88" y="112" fill="#69b8a8" font-family="monospace" font-size="18" letter-spacing="3">FRONTIER INFRASTRUCTURE NOTES · 001</text>
+  <text x="88" y="228" fill="#ede8dd" font-family="Georgia, serif" font-size="72">From 54V to 800V</text>
+  <text x="88" y="282" fill="#a09383" font-family="monospace" font-size="22">Megawatt AI racks are rewriting data-centre power delivery</text>
+  <line x1="88" y1="350" x2="1112" y2="350" stroke="#423a30"/>
+  <g font-family="monospace" font-size="18" text-anchor="middle">
+    <rect x="88" y="398" width="190" height="96" fill="#0c0b09" stroke="#423a30"/>
+    <text x="183" y="438" fill="#a09383">GRID</text>
+    <text x="183" y="468" fill="#6b6054">AC POWER</text>
+    <path d="M292 446H350" stroke="#a87820" stroke-width="2"/>
+    <path d="m338 438 12 8-12 8" fill="none" stroke="#a87820" stroke-width="2"/>
+    <rect x="364" y="398" width="250" height="96" fill="#0c0b09" stroke="#315f58"/>
+    <text x="489" y="438" fill="#69b8a8">800V DC</text>
+    <text x="489" y="468" fill="#6b6054">CENTRAL CONVERSION</text>
+    <path d="M628 446H686" stroke="#a87820" stroke-width="2"/>
+    <path d="m674 438 12 8-12 8" fill="none" stroke="#a87820" stroke-width="2"/>
+    <rect x="700" y="398" width="190" height="96" fill="#0c0b09" stroke="#315f58"/>
+    <text x="795" y="438" fill="#69b8a8">AI RACK</text>
+    <text x="795" y="468" fill="#6b6054">1 MW CLASS</text>
+    <path d="M904 446H962" stroke="#a87820" stroke-width="2"/>
+    <path d="m950 438 12 8-12 8" fill="none" stroke="#a87820" stroke-width="2"/>
+    <rect x="976" y="398" width="136" height="96" fill="#0c0b09" stroke="#423a30"/>
+    <text x="1044" y="438" fill="#e8a838">GPU</text>
+    <text x="1044" y="468" fill="#6b6054">CORE</text>
+  </g>
+  <text x="88" y="548" fill="#6b6054" font-family="monospace" font-size="16">ALEXPAN.DEV / RESEARCH</text>
+</svg>

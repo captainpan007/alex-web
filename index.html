@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex Pan — AI Product Builder</title>
-  <meta name="description" content="非科班出身，不会写代码，用 AI 从零造产品。记录每一步，给和我一样的人看。" />
+  <title>Alex Pan — AI Builder &amp; Independent Researcher</title>
+  <meta name="description" content="用 AI 构建产品，也用第一性原理研究前沿产业。记录从想法、证据到真实上线的过程。" />
 
   <!-- SEO & Open Graph -->
-  <meta property="og:title" content="Alex Pan — AI Product Builder" />
-  <meta property="og:description" content="非科班出身，不会写代码，用 AI 从零造产品。记录每一步，给和我一样的人看。" />
+  <meta property="og:title" content="Alex Pan — AI Builder &amp; Independent Researcher" />
+  <meta property="og:description" content="用 AI 构建产品，也用第一性原理研究前沿产业。" />
   <meta property="og:url" content="https://alexpan.dev" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_CN" />
@@ -21,10 +21,10 @@
     "@type": "Person",
     "name": "Alex Pan",
     "url": "https://alexpan.dev",
-    "jobTitle": "AI Product Builder",
+    "jobTitle": "AI Builder and Independent Researcher",
     "email": "xiongmaopan7@gmail.com",
-    "description": "非科班出身，不会写代码，用 AI 从零造产品。",
-    "knowsAbout": ["AI", "Product Development", "No-Code"],
+    "description": "用 AI 构建产品，也用第一性原理研究前沿产业。",
+    "knowsAbout": ["AI", "Product Development", "AI Infrastructure", "Independent Research"],
     "sameAs": [
       "https://github.com/captainpan007",
       "https://x.com/xiongmaopan7"
@@ -33,7 +33,7 @@
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;600&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0c0b09;
@@ -365,6 +365,69 @@
 
     .project-card:hover::before { opacity: 1; }
 
+    /* Research */
+    .research-feature {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+    }
+
+    .research-mark {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 34px;
+      border-right: 1px solid var(--border);
+      background: var(--bg2);
+    }
+
+    .research-mark strong {
+      color: var(--amber);
+      font-family: 'DM Serif Display', serif;
+      font-size: 58px;
+      font-weight: 400;
+      line-height: 0.9;
+    }
+
+    .research-mark span {
+      color: #69b8a8;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+    }
+
+    .research-copy {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .research-copy h3 {
+      margin-bottom: 14px;
+      color: var(--text);
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .research-copy p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .research-copy em {
+      margin-top: 24px;
+      color: var(--amber);
+      font-size: 11px;
+      font-style: normal;
+    }
+
+    .research-feature:hover { border-color: var(--amber-dim); }
+
     .project-tag {
       font-size: 10px;
       letter-spacing: 0.15em;
@@ -516,6 +579,9 @@
       .project-card { padding: 24px; }
       .project-arrow { top: 24px; right: 24px; }
       .connect-grid { grid-template-columns: 1fr 1fr; }
+      .research-feature { grid-template-columns: 1fr; }
+      .research-mark { min-height: 180px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .research-copy { min-height: 240px; padding: 28px 24px; }
 
       .nav-links { display: none; }
       .nav-hamburger { display: flex; }
@@ -531,11 +597,12 @@
       <div class="nav-right">
         <ul class="nav-links">
           <li><a href="#story" class="lang-zh">Story</a><a href="#story" class="lang-en">Story</a></li>
+          <li><a href="/research/" class="lang-zh">Research</a><a href="/research/" class="lang-en">Research</a></li>
           <li><a href="#projects" class="lang-zh">Projects</a><a href="#projects" class="lang-en">Projects</a></li>
           <li><a href="#connect" class="lang-zh">Connect</a><a href="#connect" class="lang-en">Connect</a></li>
         </ul>
-        <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
-        <button class="nav-hamburger" id="hamburgerBtn" aria-label="Toggle menu">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="nav-hamburger" id="hamburgerBtn" type="button" aria-label="Toggle menu">
           <span></span>
           <span></span>
           <span></span>
@@ -547,6 +614,7 @@
   <!-- Mobile nav overlay -->
   <ul class="nav-mobile" id="mobileNav">
     <li><a href="#story" class="mobile-nav-link">Story</a></li>
+    <li><a href="/research/" class="mobile-nav-link">Research</a></li>
     <li><a href="#projects" class="mobile-nav-link">Projects</a></li>
     <li><a href="#connect" class="mobile-nav-link">Connect</a></li>
   </ul>
@@ -557,18 +625,18 @@
       <div class="fade-in">
         <!-- ZH Hero -->
         <div class="lang-zh">
-          <div class="hero-label">AI Product Builder · 东莞</div>
-          <h1>我不会写代码，<br>但我在<em>造产品</em><span class="cursor"></span></h1>
+          <div class="hero-label">AI Builder · Independent Research · 东莞</div>
+          <h1>我不会写代码，<br />但我在<em>造产品</em><span class="cursor"></span></h1>
           <div class="hero-sub">
-            非科班，零编程基础，用 AI 从想法到上线——全程记录，给和我一样的人看。
+            用 AI 从想法到上线，也用第一性原理理解正在变化的产业——全程记录，给和我一样的人看。
           </div>
         </div>
         <!-- EN Hero -->
         <div class="lang-en">
-          <div class="hero-label">AI Product Builder · Dongguan</div>
-          <h1>I can't code,<br>but I <em>build products</em><span class="cursor"></span></h1>
+          <div class="hero-label">AI Builder · Independent Research · Dongguan</div>
+          <h1>I can't code,<br />but I <em>build products</em><span class="cursor"></span></h1>
           <div class="hero-sub">
-            No CS degree. Zero programming background. Using AI to go from idea to launch — documenting every step for people like me.
+            Building products with AI and using first principles to understand changing industries — documenting every step for people like me.
           </div>
         </div>
       </div>
@@ -621,6 +689,24 @@
           </p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section id="research">
+    <div class="container">
+      <div class="lang-zh"><div class="section-label reveal">产业研究 <span>// Research</span></div></div>
+      <div class="lang-en"><div class="section-label reveal">Research <span>// Frontier Infrastructure</span></div></div>
+      <a class="research-feature reveal" href="/research/">
+        <div class="research-mark"><strong>800V</strong><span>GRID → RACK → CHIP</span></div>
+        <div class="research-copy">
+          <h3 class="lang-zh">看见 GPU 之外的 AI 基础设施</h3>
+          <h3 class="lang-en">Looking beyond GPUs into AI infrastructure</h3>
+          <p class="lang-zh">写给需要快速进入陌生科技赛道的投资人。首篇研究：兆瓦级AI机架为何正在推动数据中心从54V走向800V直流供电。</p>
+          <p class="lang-en">Independent research for investors entering unfamiliar technology markets. First note: why megawatt AI racks are moving power delivery from 54V toward 800V DC.</p>
+          <em class="lang-zh">进入研究首页 →</em><em class="lang-en">Open research notes →</em>
+        </div>
+      </a>
     </div>
   </section>
 

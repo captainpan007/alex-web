@@ -23,7 +23,7 @@ analyzed_commits: 1
 └── skills/         # Generated skill files
 ```
 
-**Single-file architecture** — all HTML, CSS (`<style>`), and JS (`<script>`) live in `index.html`. No build step, no framework.
+**Static architecture** — the personal homepage remains in `index.html`. The research section uses static HTML pages with shared CSS and JavaScript under `research/`. No build step and no framework.
 
 ## Design System
 
@@ -64,5 +64,5 @@ analyzed_commits: 1
 
 1. **Never change** the overall color palette or font direction
 2. **Never introduce** frameworks or build tools
-3. **Keep it single-file** — all in `index.html`
+3. **Keep it static** — no framework or build step; shared research assets may live under `research/`
 4. **Maintain warmth** — diary aesthetic over corporate polish
